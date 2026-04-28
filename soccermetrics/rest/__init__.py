@@ -18,12 +18,7 @@ def find_credentials():
 
     :returns: (account, api_key) or (None, None)
     """
-    try:
-        account = os.environ["SOCCERMETRICS_APP_ID"]
-        api_key = os.environ["SOCCERMETRICS_APP_KEY"]
-        return account, api_key
-    except KeyError:
-        return None, None
+    pass
 
 class SoccermetricsRestClient(object):
     """A client object for accessing the Soccermetrics REST API.

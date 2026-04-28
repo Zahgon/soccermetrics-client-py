@@ -44,20 +44,7 @@ class Resource(object):
         :returns: Resource representation.
         :rtype: ``EasyDict`` object.
         """
-        uri = "%s%s/%s" % (self.base_uri, self.endpoint, str(uid)) if uid else \
-            "%s%s" % (self.base_uri, self.endpoint)
-
-        full_param_dict = dict(kwargs, **self.auth)
-
-        try:
-            resp = requests.get(uri,params=full_param_dict)
-            if resp.status_code == 200:
-                return Response(self.base_uri, self.auth, resp)
-            else:
-                data = resp.json()
-                raise SoccermetricsRestException(resp.status_code,data['uri'],data['message'])
-        except requests.exceptions.RequestException as e:
-            raise SoccermetricsRestException(500, uri, msg=e)
+        pass
 
     def head(self):
         """
@@ -81,14 +68,7 @@ class Resource(object):
         :returns: Header data.
         :rtype: ``EasyDict`` object.
         """
-        uri = "%s%s" % (self.base_uri, self.endpoint)
-
-        resp = requests.head(uri,params=self.auth)
-
-        if resp.status_code < 400:
-            return EasyDict(dict(headers=resp.headers))
-        else:
-            raise SoccermetricsRestException(resp.status_code,resp.url)
+        pass
 
     def options(self):
         """
@@ -112,14 +92,7 @@ class Resource(object):
         :returns: Resource documentation data.
         :rtype: ``EasyDict`` object.
         """
-        uri = "%s%s" % (self.base_uri, self.endpoint)
-
-        resp = requests.options(uri,params=self.auth)
-
-        if resp.status_code == 200:
-            return Response(self.base_uri, self.auth, resp)
-        else:
-            raise SoccermetricsRestException(resp.status_code,resp.url)
+        pass
 
 
 class Link(Resource):
@@ -155,8 +128,7 @@ class Link(Resource):
         :returns: Resource representation.
         :rtype: ``EasyDict`` object.
         """
-        self.endpoint = uri
-        return super(Link, self).get(**kwargs)
+        pass
 
     def head(self, uri):
         """
@@ -169,8 +141,7 @@ class Link(Resource):
         :returns: Header data.
         :rtype: ``EasyDict`` object.
         """
-        self.endpoint = uri
-        return super(Link, self).head()
+        pass
 
     def options(self, uri):
         """
@@ -183,8 +154,7 @@ class Link(Resource):
         :returns: Resource documentation data.
         :rtype: ``EasyDict`` object.
         """
-        self.endpoint = uri
-        return super(Link, self).options()
+        pass
 
 
 class Response(Resource):
@@ -263,13 +233,7 @@ class Response(Resource):
         Not intended for external use; if you wish to page
         through the response use the pagination methods.
         """
-        resp = self
-        while True:
-            yield (resp.data)
-            if not resp._meta or not resp._meta.next:
-                raise StopIteration
-            else:
-                resp = resp.next()
+        pass
 
     @property
     def page(self):
@@ -279,7 +243,7 @@ class Response(Resource):
         If meta-data does not exist (i.e. no GET data),
         the current page is zero.
         """
-        return self._meta.page if self._meta else 0
+        pass
 
     @property
     def pages(self):
@@ -289,7 +253,7 @@ class Response(Resource):
         If meta-data does not exist (i.e. no GET data), the total
         number of pages is zero.
         """
-        return self._meta.total_pages if self._meta else 0
+        pass
 
     @property
     def records_page(self):
@@ -298,7 +262,7 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), records per page is zero.
         """
-        return self._meta.records if self._meta else 0
+        pass
 
     @property
     def records(self):
@@ -307,7 +271,7 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), total number of records is zero.
         """
-        return self._meta.total_records if self._meta else 0
+        pass
 
     def first(self):
         """
@@ -315,11 +279,7 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), return None.
         """
-        if self._meta:
-            self.endpoint = self._meta.first
-            return super(Response, self).get()
-        else:
-            return None
+        pass
 
     def next(self):
         """
@@ -327,10 +287,7 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), return None.
         """
-        if self._meta and self._meta.next:
-            self.endpoint = self._meta.next
-            return super(Response, self).get()
-        return None
+        pass
 
     def prev(self):
         """
@@ -338,10 +295,7 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), return None.
         """
-        if self._meta and self._meta.prev:
-            self.endpoint = self._meta.prev
-            return super(Response, self).get()
-        return None
+        pass
 
     def last(self):
         """
@@ -349,16 +303,10 @@ class Response(Resource):
 
         If meta-data does not exist (i.e. no GET data), return None.
         """
-        if self._meta:
-            self.endpoint = self._meta.last
-            return super(Response, self).get()
-        return None
+        pass
 
     def all(self):
         """
         Retrieve all data of the API response at once.
         """
-        rec = []
-        for page in self._iter():
-            rec.extend(page)
-        return rec
+        pass

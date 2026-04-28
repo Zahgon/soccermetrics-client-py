@@ -37,7 +37,7 @@ class MatchResource(Resource):
         :returns: URI of REST resource.
         :rtype: string
         """
-        return '/'.join(str(x) for x in [self.base_endpoint,self.match,self.resource] if x)
+        pass
 
     def get(self, match=None, uid=None, **kwargs):
         """
@@ -55,9 +55,7 @@ class MatchResource(Resource):
         :returns: Resource representation.
         :rtype: Return value of :func:`MatchResource.get`.
         """
-        self.match = match
-        self.endpoint = self.EndpointURI()
-        return super(MatchResource, self).get(uid, **kwargs)
+        pass
 
     def head(self):
         """
@@ -66,9 +64,7 @@ class MatchResource(Resource):
         :returns: Header data.
         :rtype: Return value of :func:`MatchResource.head`.
         """
-        self.match = None
-        self.endpoint = self.EndpointURI()
-        return super(MatchResource, self).head()
+        pass
 
     def options(self):
         """
@@ -82,9 +78,7 @@ class MatchResource(Resource):
         :returns: Resource documentation data.
         :rtype: Return value of :func:`MatchResource.options`.
         """
-        self.match = None
-        self.endpoint = self.EndpointURI()
-        return super(MatchResource, self).options()
+        pass
 
 
 class MatchInformation(MatchResource):

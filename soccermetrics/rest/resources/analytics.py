@@ -35,7 +35,7 @@ class AnalyticsResource(Resource):
         :returns: URI of REST resource.
         :rtype: string
         """
-        return '/'.join(str(x) for x in [self.base_endpoint,self.match,self.resource] if x)
+        pass
 
     def get(self, match, **kwargs):
         """
@@ -48,9 +48,7 @@ class AnalyticsResource(Resource):
         :returns: Resource representation.
         :rtype: Return value of :func:`Resource.get`.
         """
-        self.match = match
-        self.endpoint = self.EndpointURI()
-        return super(AnalyticsResource, self).get(**kwargs)
+        pass
 
     def head(self):
         """
@@ -59,9 +57,7 @@ class AnalyticsResource(Resource):
         :returns: Header data.
         :rtype: Return value of :func:`Resource.head`.
         """
-        self.match = None
-        self.endpoint = self.EndpointURI()
-        return super(AnalyticsResource, self).head()
+        pass
 
     def options(self):
         """
@@ -75,9 +71,7 @@ class AnalyticsResource(Resource):
         :returns: Resource documentation data.
         :rtype: Return value of :func:`Resource.options`.
         """
-        self.match = None
-        self.endpoint = self.EndpointURI()
-        return super(AnalyticsResource, self).options()
+        pass
 
 class MatchAnalytics(object):
     """Represents a Match Analytics REST resource (/analytics/match endpoints).
